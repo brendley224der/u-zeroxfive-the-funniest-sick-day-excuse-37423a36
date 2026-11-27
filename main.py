@@ -14,6 +14,8 @@ LINE = (
 
 
 def main() -> None:
+    if not 1 <= len(LINE) <= 200:
+        raise SystemExit("excuse line must be 1-200 characters, got %d" % len(LINE))
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     try:
         os.makedirs(out_dir, exist_ok=True)
